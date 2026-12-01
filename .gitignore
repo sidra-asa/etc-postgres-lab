@@ -1,0 +1,6 @@
+raw/
+data/*.csv.gz
+data/manifest.json
+data/*.tmp
+*.tar
+__pycache__/

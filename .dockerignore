@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!init/
+!init/**
+!sql/
+!sql/**
+!data/
+!data/m03a.csv.gz
+!data/m05a.csv.gz
+!data/manifest.json

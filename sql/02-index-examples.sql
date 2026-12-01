@@ -1,0 +1,14 @@
+-- Examples only; run one strategy at a time in an independent baseline container.
+-- Q1 single-column:
+-- CREATE INDEX idx_q1_single ON m03a(gantry_id);
+-- Q1 composite:
+-- CREATE INDEX idx_q1_composite ON m03a(gantry_id,vehicle_type,time_interval);
+-- Q1 covering:
+-- CREATE INDEX idx_q1_cover ON m03a(gantry_id,vehicle_type,time_interval) INCLUDE(volume);
+-- Q2 paired join indexes:
+-- CREATE INDEX idx_q2_m03a ON m03a(time_interval,gantry_id,vehicle_type);
+-- CREATE INDEX idx_q2_m05a ON m05a(time_interval,gantry_from,vehicle_type);
+-- Q3 candidate partial indexes (evaluate, not guaranteed faster):
+-- CREATE INDEX idx_q3_m05a ON m05a(gantry_from,gantry_to,time_interval) INCLUDE(mean_speed) WHERE vehicle_type=31 AND volume>0 AND mean_speed>0;
+-- CREATE INDEX idx_q3_m03a ON m03a(gantry_id,time_interval) INCLUDE(volume) WHERE vehicle_type=31 AND volume>=0;
+-- Other Q3 strategy: materialized view of the exact Q3 aggregation (without LIMIT); benchmark build and refresh costs separately.
